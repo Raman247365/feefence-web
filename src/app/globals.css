@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+/* Default to dark theme per README */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --muted: #141414;
+  --muted-2: #1a1a1a;
+  /* Black/Silver palette */
+  --accent: #c0c0c0; /* silver */
+  --accent-2: #9ca3af; /* gray/silver */
+  --ring: 0 0 0 2px color-mix(in oklab, var(--accent) 60%, transparent);
 }
 
 @theme inline {
@@ -12,15 +19,298 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
+/* Optional light mode override */
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #171717;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Futuristic components */
+.card {
+  @apply relative rounded-2xl bg-[--muted] border border-white/10 shadow-[0_0_0_1px_rgba(255,255,255,0.06)] p-6 md:p-7 transition-all duration-300;
+}
+
+.card:hover {
+  @apply shadow-[0_20px_60px_-20px_rgba(0,0,0,0.7)] border-white/20;
+  transform: translateY(-2px);
+}
+
+/* Subtle connection line at the top edge to resemble a wire; brightens on hover */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  pointer-events: none;
+}
+.card:hover::before {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-black bg-white hover:bg-[#e5e5e5] transition-colors duration-300 shadow-lg shadow-black/50;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white bg-transparent border border-white/20 hover:border-white/40 hover:bg-white/5 transition-all duration-300;
+}
+
+.btn-primary:focus-visible, .btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.15), 0 0 0 6px rgba(255,255,255,0.35);
+}
+
+.section {
+  @apply max-w-6xl mx-auto px-4 sm:px-6 md:px-8;
+}
+
+.title-gradient {
+  background: linear-gradient(90deg, #ffffff, var(--accent)); /* kept for optional use; not applied to headings now */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow {
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.0);
+  transition: box-shadow 300ms ease;
+}
+.glow:hover {
+  box-shadow: 0 0 40px -10px rgba(255, 255, 255, 0.35);
+}
+
+/* Sticky CTA for mobile */
+.cta-sticky {
+  @apply fixed inset-x-0 bottom-0 z-50 bg-[--muted-2]/85 backdrop-blur border-t border-white/10 px-4 py-3;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+}
+.cta-sticky .inner {
+  @apply max-w-6xl mx-auto flex gap-3;
+}
+
+/* Page-wide spotlight effect */
+.page-spotlight {
+  position: relative;
+  background: radial-gradient(450px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.08), transparent 65%);
+}
+
+/* Links should not be blue */
+a { color: inherit; }
+
+/* Grayscale images for strict black/silver look */
+.mono-img { filter: grayscale(100%) contrast(105%); }
+
+/* Chip/pill tags */
+.chip {
+  @apply relative inline-flex items-center gap-2 rounded-full border border-white/15 bg-[--muted] px-4 py-2 text-sm text-white/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)];
+}
+.chip .code { @apply text-white/60 font-mono text-xs; }
+.chip:hover {
+  @apply border-white/40 bg-white/10 shadow-lg shadow-black/30 translate-y-[-1px];
+}
+.chip::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  pointer-events: none;
+}
+
+/* Monochrome flag-style badge */
+.flag {
+  @apply inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 text-white w-6 h-6 text-[10px] font-semibold;
+}
+
+/* Small badges */
+.badge {
+  @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] leading-none;
+}
+.badge-soon { @apply border-white/30 text-white/80 bg-white/5; }
+
+/* Royal silver wiring background with hover glow that follows --x/--y */
+.wired-section {
+  position: relative;
+  border-radius: 16px;
+  padding: 16px;
+  background:
+    repeating-linear-gradient(
+      to right,
+      rgba(255,255,255,0.06) 0px,
+      rgba(255,255,255,0.06) 1px,
+      transparent 1px,
+      transparent 80px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.06) 0px,
+      rgba(255,255,255,0.06) 1px,
+      transparent 1px,
+      transparent 80px
+    );
+}
+.wired-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(300px circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.12), transparent 60%);
+  pointer-events: none;
+}
+
+/* SVG overlay for connecting wires */
+.wires {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Vertical single-line timeline (crime board style) */
+.timeline {
+  position: relative;
+  padding-left: 120px; /* more distance from the spine */
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 56px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.20),
+    rgba(255,255,255,0.08)
+  );
+  border-radius: 2px;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 48px;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-item::before {
+  /* connector from spine to card */
+  content: "";
+  position: absolute;
+  left: -64px; /* from item's box (which starts after padding-left) */
+  top: 72px; /* approximate connection point */
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0.15));
+}
+.timeline-dot {
+  position: absolute;
+  left: -72px;
+  top: 66px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 0 14px rgba(255,255,255,0.25);
+}
+.timeline-item:hover .timeline-dot {
+  background: rgba(255,255,255,0.35);
+  border-color: rgba(255,255,255,0.9);
+}
+
+/* Languages horizontal single-line bus with upward connectors */
+.langs-bus {
+  position: relative;
+  padding-top: 28px;
+}
+.langs-bus::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0.08));
+}
+.langs-bus .chip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -14px;
+  height: 14px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.18));
+}
+
+/* Polaroid-style photo frame (monochrome) */
+.photo-frame {
+  position: relative;
+  background: #0f0f0f;
+  border: 2px solid #e5e5e5;
+  border-bottom-width: 26px; /* polaroid space */
+  border-radius: 8px;
+  padding: 8px;
+  transform: rotate(var(--rot, 0deg));
+  box-shadow: 0 18px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06) inset;
+}
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #e5e5e5;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 6px 12px rgba(0,0,0,0.5);
+}
+
+/* Horizontal scroller utility */
+.scroller-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* Horizontal photo string bus (crime board style) */
+.string-bus {
+  position: relative;
+  padding-top: 64px; /* room for the bus line and connector */
+}
+.string-bus::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+}
+.string-item {
+  position: relative;
+}
+.string-item::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -48px; /* from item to bus line */
+  height: 48px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.18));
 }
