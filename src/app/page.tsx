@@ -1,6 +1,9 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type RefObject } from "react";
+
+type RotStyle = React.CSSProperties & { ["--rot"]?: string };
 
 export default function Home() {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -84,10 +87,10 @@ export default function Home() {
       {/* Top Navigation */}
       <nav className="sticky top-0 z-50 bg-[--muted-2]/70 backdrop-blur border-b border-white/10">
         <div className="section py-3 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
             <Image src="/logo.png" alt="Feefence logo" width={88} height={88} className="mono-img" />
             <span className="font-semibold tracking-wide">Feefence</span>
-          </a>
+          </Link>
           <div className="flex items-center gap-3">
             <a href="#features" className="btn-secondary hidden sm:inline-flex">Features</a>
             <a href="/FeeFence.apk" className="btn-primary glow" download>
@@ -184,7 +187,7 @@ export default function Home() {
               >
                 <div
                   className="photo-frame"
-                  style={{ ["--rot" as any]: `${[-2, 1, -1, 2, 0][idx % 5]}deg` }}
+                  style={{ ["--rot"]: `${[-2, 1, -1, 2, 0][idx % 5]}deg` } as RotStyle}
                 >
                   <Image
                     src={item.src}
@@ -273,7 +276,7 @@ export default function Home() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© {new Date().getFullYear()} Feefence. All rights reserved.</p>
           <div className="flex gap-4">
-            <a className="hover:underline" href="/download">Download</a>
+            <Link className="hover:underline" href="/download">Download</Link>
             <a className="hover:underline" href="#features">Features</a>
           </div>
         </div>
@@ -326,11 +329,11 @@ function CrimeBoardWires({
     const ro = new ResizeObserver(update);
     ro.observe(el);
     window.addEventListener("resize", update);
-    el.addEventListener("scroll", update, { passive: true } as any);
+    el.addEventListener("scroll", update, { passive: true });
     return () => {
       ro.disconnect();
       window.removeEventListener("resize", update);
-      el.removeEventListener("scroll", update as any);
+      el.removeEventListener("scroll", update);
     };
   }, [containerRef]);
 

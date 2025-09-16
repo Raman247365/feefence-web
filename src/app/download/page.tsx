@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function DownloadPage() {
   return (
     <main className="section py-20">
@@ -9,7 +11,7 @@ export default function DownloadPage() {
         <a href="/FeeFence.apk" className="btn-primary glow" download>
           Download APK
         </a>
-        <a href="/" className="btn-secondary">Back to Home</a>
+        <Link href="/" className="btn-secondary">Back to Home</Link>
       </div>
       <div className="mt-10 card">
         <h2 className="text-xl font-medium mb-2">Installation tips</h2>
